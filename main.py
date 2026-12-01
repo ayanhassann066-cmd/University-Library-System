@@ -1,3 +1,61 @@
+class HashMap:
+    def __init__(self, size=4):
+        self.size = size
+        self.buckets = [[] for _ in range(size)]
+        self.count = 0
+
+    def hash_function(self, key):
+        return sum(ord(char) for char in key) % self.size
+
+    def __setitem__(self, key, value):
+        index = self.hash_function(key)
+        bucket = self.buckets[index]
+
+        for i, (stored_key, stored_value) in enumerate(bucket):
+            if stored_key == key:
+                bucket[i] = (key, value)
+                return
+
+        bucket.append((key, value))
+        self.count += 1
+
+    def __getitem__(self, key):
+        index = self.hash_function(key)
+
+        for stored_key, value in self.buckets[index]:
+            if stored_key == key:
+                return value
+
+        raise KeyError(key)
+
+    def __contains__(self, key):
+        index = self.hash_function(key)
+
+        for stored_key, value in self.buckets[index]:
+            if stored_key == key:
+                return True
+
+        return False
+
+    def __len__(self):
+        return self.count
+
+    def items(self):
+        return [
+            (key, value)
+            for bucket in self.buckets
+            for key, value in bucket
+        ]
+
+    def values(self):
+        return [value for key, value in self.items()]
+
+    def keys(self):
+        return [key for key, value in self.items()]
+
+    def display_buckets(self):
+        for index, bucket in enumerate(self.buckets):
+            print(f"Bucket {index}: {[key for key, value in bucket]}")       
 class Book:
     def __init__(self, book_id, title, author):
         self.book_id = book_id
@@ -82,14 +140,7 @@ def bubble_sort_books(book_list):
 
     return book_list
 
-
-
-
-
-
-
-
-books = {}
+books = HashMap(4)
         
 book1 = Book("B001", "Python Programming", "John Smith")
 books[book1.book_id] = book1
@@ -139,6 +190,8 @@ while True:
             new_book = Book(book_id, title, author)
             books[book_id] = new_book
             print("Book added successfully!")
+            print("\n--- HashMap Storage Buckets ---")
+            books.display_buckets()
 
     
     elif choice == "2":

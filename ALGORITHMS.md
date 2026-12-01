@@ -2,28 +2,33 @@
 
 ## Bubble Sort
 
-Bubble Sort is used to display library books in alphabetical order by title. It compares adjacent elements and swaps them when they are in the incorrect order.
+Bubble Sort displays library books alphabetically by title by comparing and swapping adjacent elements.
 
-- Average-case time complexity: O(n²).
-- Worst-case time complexity: O(n²).
+- Average-case complexity: O(n²).
+- Worst-case complexity: O(n²).
 
 ## FIFO Waiting List
 
-The waiting list follows the First-In, First-Out principle. Students who request an unavailable book earlier receive priority over later requests.
+Students who request an unavailable book earlier receive priority over later requests.
 
-- Adding a student to the end of a Python list: amortised O(1).
+- Appending a student: amortised O(1).
 - Accessing the first student: O(1).
 - Removing the first student: O(n).
 
-## HashMap Searching
+## Custom HashMap
 
-Python dictionaries allow books and students to be retrieved using unique identifiers.
+Book records are stored in four buckets using a character-based modulo hash function.
 
-- Average-case time complexity: O(1).
-- Worst-case time complexity: O(n).
+Separate chaining handles collisions by storing multiple records within the same bucket.
+
+- Hash calculation: O(k), where k is the key length.
+- Expected lookup with bounded bucket sizes: O(1) for fixed-length keys.
+- Worst-case lookup: O(n).
+
+Because the number of buckets is fixed, lookup efficiency may decrease as the collection grows.
 
 ## Alternative Approaches
 
-Merge Sort could improve sorting performance to O(n log n). A deque could improve FIFO queue operations by supporting efficient removal from the front.
+Merge Sort could improve sorting performance to O(n log n). A deque could improve FIFO operations. Dynamic HashMap resizing could reduce collisions as the library grows.
 
 These complexity values represent theoretical analysis rather than measured execution times.

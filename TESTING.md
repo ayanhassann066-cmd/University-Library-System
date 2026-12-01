@@ -27,3 +27,20 @@ Screenshots of actual program outputs are included in the coursework report.
 ## Testing Limitations
 
 Large-scale performance testing and automated unit testing were not conducted. Algorithm complexity was evaluated theoretically.
+
+## Custom HashMap Testing
+
+Additional manual testing was conducted following the implementation of the custom HashMap.
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Insert fourth book | All four buckets occupied | Pass |
+| Insert fifth book | Collision handled using separate chaining | Pass |
+| Search B001 | Original book remains accessible | Pass |
+| Search B005 | Newly inserted book retrieved | Pass |
+| Sort five books | Alphabetical order maintained | Pass |
+| Borrow B005 | Loan created successfully | Pass |
+| Return B005 | Availability restored | Pass |
+| Duplicate B005 | Duplicate ID rejected | Pass |
+
+The collision test demonstrated that B001 and B005 can occupy the same bucket without overwriting each other.

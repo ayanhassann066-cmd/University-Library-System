@@ -1,20 +1,42 @@
 # HashMap Implementation
 
-The University Library Management System uses Python dictionaries as hash maps to store book and student records.
+## Custom HashMap
 
-## Implementation
+The library system implements a custom HashMap to store and retrieve book records using unique book IDs.
 
-- Book IDs are used as unique keys for book objects.
-- Student IDs are used as unique keys for student objects.
-- Dictionary lookups allow efficient retrieval of individual records.
+The HashMap contains four storage buckets. A hash function calculates the appropriate bucket by adding the character values of the book ID and applying the modulo operator.
+
+## Collision Handling
+
+Separate chaining is used to handle hash collisions. When multiple book IDs map to the same bucket, their records are stored together without overwriting existing records.
+
+## Storage Example
+
+| Bucket | Book IDs |
+|---|---|
+| 0 | B002 |
+| 1 | B003 |
+| 2 | B004 |
+| 3 | B001, B005 |
+
+When the fifth book is inserted, it maps to the same bucket as B001. Both records remain accessible independently.
+
+## Searching
+
+The hash function identifies the relevant bucket directly. Only the records within that bucket are searched.
 
 ## Time Complexity
 
-- Searching: O(1) average case.
-- Insertion: O(1) average case.
-- Deletion: O(1) average case.
-- Worst-case performance: O(n).
+- Expected lookup complexity: O(1) when bucket sizes remain bounded and keys are well distributed.
+- Worst-case lookup complexity: O(n).
+- Hash function complexity: O(k), where k is the length of the book ID.
 
-## Justification
+## Testing
 
-Hash maps were selected instead of unsorted lists because they provide more efficient retrieval of records using unique identifiers.
+Manual testing verified book insertion, collision handling, searching, sorting, borrowing, returning and duplicate ID rejection.
+
+## Limitations
+
+The HashMap currently uses four fixed buckets without automatic resizing. As the number of books increases, collisions may reduce search efficiency.
+
+Student records continue to use Python's built-in dictionary.
